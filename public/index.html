@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Journey Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <h1>Journey Tracker</h1>
+        <p>Track LeetCode, main track topics, and your daily routine in one place.</p>
+      </div>
+
+      <div class="header-right">
+        <!-- Streak indicator -->
+        <div class="streak-box">
+          <span class="streak-label">Current streak</span>
+          <span id="streak-count" class="streak-count">0</span>
+          <span class="streak-unit">days</span>
+        </div>
+
+        <!-- Theme toggle -->
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon theme-icon-dark">🌙</span>
+          <span class="theme-icon theme-icon-light">☀️</span>
+        </button>
+
+        <div class="today-chip">
+          <span id="today-label"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <main class="grid">
+
+      <!-- Column 1: Today -->
+      <section class="card wide">
+        <div class="card-header">
+          <h2>Today’s Plan</h2>
+          <div class="date-picker">
+            <label for="task-date">Date</label>
+            <input type="date" id="task-date" />
+            <button class="btn ghost" id="today-btn">Today</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <form class="inline-form" id="task-form">
+            <input id="task-title" placeholder="New task (e.g. 5 LC easy, revise DP)" />
+            <select id="task-type">
+              <option value="LeetCode">LeetCode</option>
+              <option value="MainTrack">Main track</option>
+              <option value="Routine">Routine</option>
+              <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn primary">Add</button>
+          </form>
+
+          <ul id="task-list" class="list"></ul>
+
+          <div class="chips-row">
+            <button class="chip" data-quick="Finish 3 LC questions">+ 3 LC</button>
+            <button class="chip" data-quick="1 hour DSA main topic">+ 1h DSA</button>
+            <button class="chip" data-quick="30 min revision / notes">+ 30m revise</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: LeetCode -->
+      <section class="card">
+        <div class="card-header">
+          <h2>LeetCode Tracker</h2>
+        </div>
+        <div class="card-body">
+          <form class="inline-form" id="lc-form">
+            <input id="lc-title" placeholder="Question title (e.g. Two Sum)" />
+            <select id="lc-difficulty">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+            <select id="lc-status">
+              <option value="Planned">Planned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+            <button type="submit" class="btn primary">Add</button>
+          </form>
+
+          <div class="pill-row" id="lc-stats"></div>
+
+          <ul id="lc-list" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- Column 3: Topics -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Main Track Topics</h2>
+        </div>
+        <div class="card-body">
+          <form class="inline-form" id="topic-form">
+            <input id="topic-name" placeholder="Topic (e.g. Graphs, OS, Docker)" />
+            <input id="topic-category" placeholder="Category (DSA, Web, ML...)" />
+            <input type="date" id="topic-target-date" />
+            <select id="topic-status">
+              <option value="Planned">Planned</option>
+              <option value="Learning">Learning</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <button type="submit" class="btn primary">Add</button>
+          </form>
+
+          <div class="pill-row" id="topic-stats"></div>
+
+          <ul id="topic-list" class="list"></ul>
+        </div>
+      </section>
+
+    </main>
+
+      <!-- Sidebar: Completed LeetCode notes -->
+      <aside class="card notes-sidebar" aria-label="Completed LeetCode notes">
+        <div class="card-header">
+          <h2>LeetCode Notes</h2>
+        </div>
+        <div class="card-body notes-body">
+          <p class="notes-hint">
+            Save explanations for questions you’ve completed so you can quickly revise them later.
+          </p>
+          <form id="note-form" class="notes-form">
+            <input
+              id="note-title"
+              placeholder="Question title (e.g. Two Sum)"
+              autocomplete="off"
+            />
+            <textarea
+              id="note-body"
+              rows="4"
+              placeholder="Write your approach in your own words. What was tricky? Any patterns (two pointers, sliding window, DP, etc.)?"
+            ></textarea>
+            <button type="submit" class="btn primary">Save note</button>
+          </form>
+
+          <ul id="note-list" class="list notes-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="app-footer">
+      <span>Built for consistency. Small steps every day.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
